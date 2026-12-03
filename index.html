@@ -75,11 +75,13 @@ main { max-width: 640px; margin: 0 auto; padding: 4px 16px 48px; }
 .item.has-img { grid-template-columns: 92px 1fr; gap: 16px; align-items: start; padding: 16px; }
 .item.has-img .thumb { width: 92px; height: 123px; object-fit: cover; border-radius: 12px; background: #000; }
 .item.has-img .thumb.logo { object-fit: contain; background: transparent; height: 100px; border-radius: 0; }
+.item.has-img .item-top { flex-direction: column; align-items: flex-start; gap: 6px; }
+.item.has-img h3 { font-size: 19px; }
 .item-body { display: grid; gap: 8px; min-width: 0; }
 .item.compact { padding: 16px 20px; }
 .item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
-.item h3 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: .03em; text-transform: uppercase; line-height: 1.15; padding-top: 4px; }
-.price { font-family: var(--display); font-weight: 700; font-size: 22px; white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1; padding-top: 4px; }
+.item h3 { margin: 0; min-width: 0; overflow-wrap: break-word; font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: .03em; text-transform: uppercase; line-height: 1.15; padding-top: 4px; }
+.price { flex: none; font-family: var(--display); font-weight: 700; font-size: 22px; white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1; padding-top: 4px; }
 .price sup { font-size: .55em; vertical-align: top; position: relative; top: -.1em; margin-left: 1px; }
 .meta { font-size: 14px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
 .desc { margin: 0; color: #d6d6d6; font-size: 15.5px; }
@@ -430,6 +432,13 @@ document.getElementById("back").addEventListener("click", goHome);
 document.getElementById("brand").addEventListener("click", goHome);
 window.addEventListener("popstate", show);
 window.addEventListener("hashchange", show);
+// Alcuni browser Android spostano la vista quando la barra del browser compare o sparisce: teniamo la testata agganciata
+(function () {
+  const vv = window.visualViewport, head = document.querySelector(".head");
+  if (!vv || !head) return;
+  const fix = () => { const off = Math.max(0, vv.offsetTop); head.style.transform = off ? `translate3d(0, ${off}px, 0)` : "translateZ(0)"; };
+  vv.addEventListener("scroll", fix); vv.addEventListener("resize", fix); window.addEventListener("scroll", fix, { passive: true });
+})();
 show();
 </script>
 </body>
