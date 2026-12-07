@@ -33,6 +33,14 @@ button { font: inherit; color: inherit; }
 .back { display: flex; visibility: hidden; flex-direction: column; align-items: center; gap: 2px; background: none; border: 0; cursor: pointer; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 6px; border-radius: 10px; }
 .back svg { width: 24px; height: 24px; stroke: var(--paper); }
 body.in-cat .back { visibility: visible; }
+.lang-btn { justify-self: end; display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: 0; cursor: pointer; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 6px; border-radius: 10px; min-width: 44px; }
+.lang-btn svg { width: 24px; height: 24px; stroke: var(--paper); }
+.lang-menu { position: absolute; top: 70px; right: max(12px, calc(50% - 308px)); z-index: 40; background: #111; border: 1px solid #333; border-radius: 14px; padding: 6px; min-width: 170px; box-shadow: 0 12px 30px rgba(0,0,0,.6); }
+.lang-menu[hidden] { display: none; }
+.lang-menu button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 12px; background: none; border: 0; color: var(--paper); font: 600 16px var(--display); padding: 12px 14px; border-radius: 10px; cursor: pointer; text-align: left; }
+.lang-menu button[aria-checked="true"] { background: #222; }
+.lang-menu button span { color: var(--muted); font-size: 12px; letter-spacing: .08em; }
+.topbar { position: relative; }
 .brand { justify-self: center; display: block; line-height: 0; background: none; border: 0; padding: 0; cursor: pointer; }
 .brand img { height: 64px; width: auto; }
 
@@ -127,10 +135,18 @@ footer { max-width: 640px; margin: 0 auto; padding: 8px 16px 40px; text-align: c
   <div class="topbar-inner">
     <button class="back" id="back" type="button" aria-label="Torna alle categorie">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>
-      Indietro
+      <span data-i18n="Indietro">Indietro</span>
     </button>
     <button class="brand" id="brand" type="button" aria-label="Caffè del Barrio, torna alla home"><img src="logo.png" alt="Caffè del Barrio" width="434" height="434"></button>
-    <span></span>
+    <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Lingua / Language / Sprache">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
+      <span id="lang-cur">IT</span>
+    </button>
+  </div>
+  <div class="lang-menu" id="lang-menu" hidden role="menu">
+    <button type="button" role="menuitemradio" data-lang="it">Italiano <span>IT</span></button>
+    <button type="button" role="menuitemradio" data-lang="en">English <span>EN</span></button>
+    <button type="button" role="menuitemradio" data-lang="de">Deutsch <span>DE</span></button>
   </div>
 </header>
 
@@ -152,27 +168,27 @@ footer { max-width: 640px; margin: 0 auto; padding: 8px 16px 40px; text-align: c
     <div class="cats" id="cats"></div>
     <section class="review">
       <div class="stars" aria-hidden="true">★★★★★</div>
-      <h2>Ti siamo piaciuti?</h2>
-      <p>Lasciaci una recensione su Google: ci vuole un minuto e per noi vale tantissimo.</p>
-      <a class="review-btn" href="https://search.google.com/local/writereview?placeid=ChIJR2fcPsr3MRMRC2Vubx_RHVU" target="_blank" rel="noopener">Scrivi una recensione</a>
+      <h2 data-i18n="Ti siamo piaciuti?">Ti siamo piaciuti?</h2>
+      <p data-i18n="Lasciaci una recensione su Google: ci vuole un minuto e per noi vale tantissimo.">Lasciaci una recensione su Google: ci vuole un minuto e per noi vale tantissimo.</p>
+      <a class="review-btn" href="https://search.google.com/local/writereview?placeid=ChIJR2fcPsr3MRMRC2Vubx_RHVU" target="_blank" rel="noopener" data-i18n="Scrivi una recensione">Scrivi una recensione</a>
     </section>
     <section class="info">
-      <h2>Allergeni</h2>
-      <p>Se hai allergie o intolleranze alimentari chiedi pure al personale: ti diremo cosa contiene ogni prodotto.</p>
+      <h2 data-i18n="Allergeni">Allergeni</h2>
+      <p data-i18n="Se hai allergie o intolleranze alimentari chiedi pure al personale: ti diremo cosa contiene ogni prodotto.">Se hai allergie o intolleranze alimentari chiedi pure al personale: ti diremo cosa contiene ogni prodotto.</p>
     </section>
   </div>
   <div class="view" id="category" hidden><div id="sections"></div>
     <section class="review">
       <div class="stars" aria-hidden="true">★★★★★</div>
-      <h2>Ti siamo piaciuti?</h2>
-      <p>Lasciaci una recensione su Google: ci vuole un minuto e per noi vale tantissimo.</p>
-      <a class="review-btn" href="https://search.google.com/local/writereview?placeid=ChIJR2fcPsr3MRMRC2Vubx_RHVU" target="_blank" rel="noopener">Scrivi una recensione</a>
+      <h2 data-i18n="Ti siamo piaciuti?">Ti siamo piaciuti?</h2>
+      <p data-i18n="Lasciaci una recensione su Google: ci vuole un minuto e per noi vale tantissimo.">Lasciaci una recensione su Google: ci vuole un minuto e per noi vale tantissimo.</p>
+      <a class="review-btn" href="https://search.google.com/local/writereview?placeid=ChIJR2fcPsr3MRMRC2Vubx_RHVU" target="_blank" rel="noopener" data-i18n="Scrivi una recensione">Scrivi una recensione</a>
     </section>
   </div>
 </main>
 <div class="game" id="game" hidden role="dialog" aria-label="Gioco segreto"><canvas id="game-cv"></canvas><button class="game-close lb-close" id="game-close" type="button" aria-label="Chiudi il gioco">✕</button></div>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ingrandita"><button class="lb-close" id="lb-close" type="button" aria-label="Chiudi">✕</button><img id="lb-img" alt=""><p class="lb-cap" id="lb-cap"></p></div>
-<footer>Prezzi in euro<button class="egg" id="egg" type="button" aria-label="Gioco segreto">.</button> Chiedi pure al barman per varianti o drink senza alcol.</footer>
+<footer><span data-i18n="Prezzi in euro">Prezzi in euro</span><button class="egg" id="egg" type="button" aria-label="Gioco segreto">.</button> <span data-i18n="Chiedi pure al barman per varianti o drink senza alcol.">Chiedi pure al barman per varianti o drink senza alcol.</span></footer>
 
 <script>
 const MENU = [
@@ -351,40 +367,158 @@ const PATTERN = `<svg xmlns="http://www.w3.org/2000/svg" width="260" height="180
 document.documentElement.style.setProperty("--pattern", `url("data:image/svg+xml,${encodeURIComponent(PATTERN)}")`);
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const price = p => { const [e, c] = p.toFixed(2).split("."); return `€ ${e}<sup>,${c}</sup>`; };
+const price = p => { const [e, c] = p.toFixed(2).split("."); return `€ ${e}<sup>${lang === "en" ? "." : ","}${c}</sup>`; };
 const TAG = { zero: "analcolico", forte: "forte" };
+// ---------- Traduzioni (inglese e tedesco) ----------
+// Frasi intere: testo italiano -> [inglese, tedesco]
+const TR = {
+  // interfaccia
+  "Indietro": ["Back", "Zurück"], "Menu": ["Menu", "Menü"],
+  "voce": ["item", "Artikel"], "voci": ["items", "Artikel"],
+  "analcolico": ["alcohol-free", "alkoholfrei"], "forte": ["strong", "stark"],
+  "Ti siamo piaciuti?": ["Did you enjoy your visit?", "Hat es Ihnen gefallen?"],
+  "Lasciaci una recensione su Google: ci vuole un minuto e per noi vale tantissimo.": ["Leave us a Google review: it only takes a minute and it means a lot to us.", "Hinterlassen Sie uns eine Google-Bewertung: Das dauert nur eine Minute und bedeutet uns sehr viel."],
+  "Scrivi una recensione": ["Write a review", "Bewertung schreiben"],
+  "Allergeni": ["Allergens", "Allergene"],
+  "Se hai allergie o intolleranze alimentari chiedi pure al personale: ti diremo cosa contiene ogni prodotto.": ["If you have any food allergies or intolerances, just ask our staff: we'll tell you what each product contains.", "Bei Allergien oder Lebensmittelunverträglichkeiten fragen Sie bitte unser Personal: Wir sagen Ihnen gern, was in jedem Produkt enthalten ist."],
+  "Prezzi in euro": ["Prices in euros", "Preise in Euro"],
+  "Chiedi pure al barman per varianti o drink senza alcol.": ["Feel free to ask the bartender for variations or alcohol-free drinks.", "Fragen Sie den Barkeeper gern nach Varianten oder alkoholfreien Drinks."],
+  // categorie
+  "Caffetteria": ["Coffee bar", "Kaffeebar"], "Colazione, caffè e pasticceria": ["Breakfast, coffee and pastries", "Frühstück, Kaffee und Gebäck"],
+  "Cocktail": ["Cocktails", "Cocktails"], "I classici del bancone": ["Bar classics", "Die Klassiker der Bar"],
+  "Spritz e aperitivi": ["Spritz & aperitifs", "Spritz & Aperitifs"], "Per iniziare la serata": ["To start the evening", "Für den Start in den Abend"],
+  "Gin tonic": ["Gin & tonic", "Gin Tonic"], "Scegli il gin, al resto pensiamo noi": ["Pick your gin, we'll take care of the rest", "Sie wählen den Gin, um den Rest kümmern wir uns"],
+  "Rum e whisky": ["Rum & whisky", "Rum & Whisky"], "Lisci o con ghiaccio": ["Neat or on the rocks", "Pur oder auf Eis"],
+  "Amari e digestivi": ["Amari & digestifs", "Amari & Digestifs"], "Per chiudere in bellezza": ["The perfect way to finish", "Der perfekte Abschluss"],
+  "Birre alla spina": ["Draught beer", "Bier vom Fass"], "Forst alla spina, bionda o rossa": ["Forst on tap, lager or red", "Forst vom Fass, hell oder rot"],
+  "Vini bianchi, Franciacorta e Champagne": ["White wines, Franciacorta & Champagne", "Weißweine, Franciacorta & Champagner"],
+  "Vini rossi e rosati": ["Red & rosé wines", "Rot- & Roséweine"], "La nostra carta vini": ["Our wine list", "Unsere Weinkarte"],
+  "Pizze rosse": ["Red pizzas", "Rote Pizzen"], "Con base di pomodoro": ["With tomato sauce", "Mit Tomatensoße"],
+  "Pizze bianche": ["White pizzas", "Weiße Pizzen"], "Senza pomodoro": ["Without tomato", "Ohne Tomate"],
+  "Pinsa e pizza dolce": ["Pinsa & sweet pizza", "Pinsa & süße Pizza"], "Da dividere, o da finire da soli": ["To share, or to finish on your own", "Zum Teilen – oder ganz für sich allein"],
+  "Correzioni: bufala, salumi o patatine fritte € 1,50 · altre correzioni € 1,00": ["Extras: buffalo mozzarella, cured meats or fries € 1,50 · other extras € 1,00", "Extras: Büffelmozzarella, Wurst und Schinken oder Pommes € 1,50 · andere Extras € 1,00"],
+  // caffetteria
+  "Caffè": ["Espresso", "Espresso"], "Caffè decaffeinato": ["Decaf espresso", "Entkoffeinierter Espresso"],
+  "Caffè corretto": ["Espresso with a dash of liqueur", "Espresso mit einem Schuss Likör"], "Caffè freddo": ["Cold coffee", "Kalter Kaffee"],
+  "Orzo": ["Barley coffee", "Gerstenkaffee"], "Ginseng": ["Ginseng coffee", "Ginseng-Kaffee"], "Piccolo": ["Small", "Klein"], "Grande": ["Large", "Groß"],
+  "Cappuccino di soia": ["Soy cappuccino", "Cappuccino mit Sojamilch"], "Cappuccino soia e orzo": ["Soy and barley cappuccino", "Cappuccino mit Soja und Gerste"],
+  "Latte bianco": ["Plain milk", "Milch"], "Latte di soia": ["Soy milk", "Sojamilch"],
+  "Caffè shakerato": ["Shaken iced espresso", "Geschüttelter Eisespresso"], "Tè o camomilla": ["Tea or chamomile", "Tee oder Kamillentee"],
+  "Cornetto piccolo": ["Small croissant", "Kleines Croissant"], "Cornetto": ["Croissant", "Croissant"],
+  "Bomba piccola": ["Small filled doughnut", "Kleiner gefüllter Krapfen"], "Peschetta": ["Peschetta (peach-shaped pastry)", "Peschetta (Gebäck in Pfirsichform)"],
+  "Al pezzo": ["Per piece", "Pro Stück"], "Barchetta o cannolo al cioccolato": ["Chocolate barchetta or cannolo", "Schoko-Barchetta oder -Cannolo"],
+  "Crostata": ["Crostata (shortcrust tart)", "Crostata (Mürbeteigtarte)"], "Biscotti secchi": ["Biscuits", "Kekse"], "Succo di frutta": ["Fruit juice", "Fruchtsaft"],
+  "Acqua 0,5 l": ["Water 0,5 l", "Wasser 0,5 l"], "Acqua 1 l": ["Water 1 l", "Wasser 1 l"], "Acqua 1,5 l": ["Water 1,5 l", "Wasser 1,5 l"],
+  // cocktail e aperitivi
+  "Coppetta": ["Coupe", "Cocktailschale"], "Calice": ["Stemmed glass", "Stielglas"],
+  "Cocktail analcolico": ["Alcohol-free cocktail", "Alkoholfreier Cocktail"],
+  "Chiedi al barman la proposta del giorno": ["Ask the bartender for today's creation", "Fragen Sie den Barkeeper nach dem Vorschlag des Tages"],
+  "Campari e Prosecco": ["Campari & Prosecco", "Campari & Prosecco"], "Calice di vino": ["Glass of wine", "Glas Wein"],
+  // gin
+  "London Dry distillato a Londra: ginepro, scorze d'arancia di Siviglia e limone": ["London Dry distilled in London: juniper, Seville orange peel and lemon", "London Dry, in London destilliert: Wacholder, Sevilla-Orangenschale und Zitrone"],
+  "London Dry classico con sole quattro botaniche, il ginepro in primo piano": ["Classic London Dry with just four botanicals, juniper up front", "Klassischer London Dry mit nur vier Botanicals, Wacholder im Vordergrund"],
+  "Italiano, fresco e agrumato al pompelmo rosa": ["Italian, fresh and citrusy with pink grapefruit", "Italienisch, frisch und zitrusartig mit rosa Grapefruit"],
+  "Mediterraneo dalla Spagna: oliva, rosmarino, timo e basilico": ["Mediterranean, from Spain: olive, rosemary, thyme and basil", "Mediterran, aus Spanien: Olive, Rosmarin, Thymian und Basilikum"],
+  "Giapponese: fiori di sakura, tè sencha, yuzu e pepe sansho": ["Japanese: sakura blossom, sencha tea, yuzu and sansho pepper", "Japanisch: Sakura-Blüten, Sencha-Tee, Yuzu und Sansho-Pfeffer"],
+  "London Dry speziato: pepe lungo, arancia dolce, noce moscata e cacao": ["Spiced London Dry: long pepper, sweet orange, nutmeg and cocoa", "Würziger London Dry: Langpfeffer, süße Orange, Muskatnuss und Kakao"],
+  "Scozzese, morbido, con cetriolo e petali di rosa": ["Scottish and smooth, with cucumber and rose petals", "Schottisch und weich, mit Gurke und Rosenblättern"],
+  "Dalle Filippine: ylang-ylang e agrumi tropicali, floreale e profumato": ["From the Philippines: ylang-ylang and tropical citrus, floral and fragrant", "Von den Philippinen: Ylang-Ylang und tropische Zitrusfrüchte, blumig und duftend"],
+  "Irish gin di Drumshanbo al tè gunpowder, con fico italiano e alloro. Edizione limitata Bruno Vanzan": ["Irish gin from Drumshanbo with gunpowder tea, Italian fig and bay leaf. Bruno Vanzan limited edition", "Irischer Gin aus Drumshanbo mit Gunpowder-Tee, italienischer Feige und Lorbeer. Limited Edition von Bruno Vanzan"],
+  "Gin giapponese ai fiori di ciliegio, con yuzu e arancia amara: delicato e floreale": ["Japanese gin with cherry blossom, yuzu and bitter orange: delicate and floral", "Japanischer Gin mit Kirschblüten, Yuzu und Bitterorange: zart und blumig"],
+  "London Dry artigianale pugliese con etichette di Milo Manara: bergamotto e mandarino": ["Craft London Dry from Apulia, with labels by Milo Manara: bergamot and mandarin", "Handwerklicher London Dry aus Apulien mit Etiketten von Milo Manara: Bergamotte und Mandarine"],
+  "Da Amburgo: ginepro, basilico, cetriolo e mele": ["From Hamburg: juniper, basil, cucumber and apple", "Aus Hamburg: Wacholder, Basilikum, Gurke und Apfel"],
+  "Dal Vietnam: mano di Buddha, fiori di loto e cannella di Saigon": ["From Vietnam: Buddha's hand, lotus flower and Saigon cinnamon", "Aus Vietnam: Buddhas Hand, Lotusblüten und Saigon-Zimt"],
+  "Edizione limitata 2026 alle foglie di coca, con cherimoya: frutto tropicale che ricorda banana, pera e mango. Vellutato e fruttato": ["2026 limited edition with coca leaves and cherimoya, a tropical fruit reminiscent of banana, pear and mango. Velvety and fruity", "Limited Edition 2026 mit Kokablättern und Cherimoya, einer tropischen Frucht, die an Banane, Birne und Mango erinnert. Samtig und fruchtig"],
+  "Alle foglie di coca peruviane e curuba, il frutto della passione andino: ginepro e agrumi freschi, finale secco ed erbaceo": ["With Peruvian coca leaves and curuba, the Andean passion fruit: juniper and fresh citrus, with a dry, herbal finish", "Mit peruanischen Kokablättern und Curuba, der Anden-Passionsfrucht: Wacholder und frische Zitrusnoten, trockener, kräuteriger Abgang"],
+  // rum e whisky
+  "Rum dorato di Porto Rico, morbido, note di vaniglia e caramello": ["Golden rum from Puerto Rico, smooth, with notes of vanilla and caramel", "Goldener Rum aus Puerto Rico, weich, mit Noten von Vanille und Karamell"],
+  "Rum venezuelano, rotondo, note di caramello e frutta secca": ["Venezuelan rum, rounded, with notes of caramel and dried fruit", "Venezolanischer Rum, rund, mit Noten von Karamell und Trockenfrüchten"],
+  "Rum delle Filippine, dolce e speziato: vaniglia, miele e frutta candita": ["Rum from the Philippines, sweet and spiced: vanilla, honey and candied fruit", "Rum von den Philippinen, süß und würzig: Vanille, Honig und kandierte Früchte"],
+  "Rum invecchiato con metodo solera, morbido e avvolgente": ["Solera-aged rum, smooth and rich", "Im Solera-Verfahren gereifter Rum, weich und vollmundig"],
+  "Tennessee whiskey filtrato nel carbone d'acero, morbido e vanigliato": ["Tennessee whiskey filtered through maple charcoal, smooth with vanilla notes", "Tennessee Whiskey, durch Ahornholzkohle gefiltert, weich mit Vanillenoten"],
+  "Single malt di Islay, intensamente torbato, affumicato e salmastro": ["Islay single malt, heavily peated, smoky and briny", "Single Malt von Islay, intensiv torfig, rauchig und salzig"],
+  "Single malt dell'isola di Skye: torba, pepe e note marine": ["Single malt from the Isle of Skye: peat, pepper and sea notes", "Single Malt von der Isle of Skye: Torf, Pfeffer und maritime Noten"],
+  "Bourbon del Kentucky invecchiato 9 anni, pieno, caramello e rovere tostato": ["Kentucky bourbon aged 9 years, full-bodied, caramel and toasted oak", "9 Jahre gereifter Kentucky Bourbon, vollmundig, Karamell und geröstete Eiche"],
+  // amari
+  "Punch al rum": ["Rum punch", "Rum-Punsch"], "Punch al mandarino": ["Mandarin punch", "Mandarinen-Punsch"], "Punch al cioccolato": ["Chocolate punch", "Schokoladen-Punsch"],
+  "Liquirizia": ["Liquorice liqueur", "Lakritzlikör"], "Genziana": ["Genziana (gentian liqueur)", "Genziana (Enzianlikör)"],
+  "Grappa bianca": ["Clear grappa", "Klarer Grappa"], "Grappa barricata": ["Barrel-aged grappa", "Im Barrique gereifter Grappa"],
+  // birre
+  "Bionda": ["Lager", "Helles"], "Rossa doppio malto": ["Red double malt", "Rotes Doppelmalzbier"], "Caraffa 1 l": ["1 l pitcher", "Karaffe 1 l"],
+  // pizze e pinse
+  "Pizza dolce": ["Sweet pizza", "Süße Pizza"], "Pizza bianca con Nutella": ["White pizza with Nutella", "Weiße Pizza mit Nutella"],
+  "Bianca o rossa": ["White or red", "Weiß oder rot"], "Due gusti a scelta tra le nostre pizze": ["Two toppings of your choice from our pizzas", "Zwei Sorten Ihrer Wahl aus unseren Pizzen"],
+};
+// Ingredienti, uno per uno (per le liste separate da virgola)
+const ING = {
+  "pomodoro": ["tomato", "Tomate"], "aglio": ["garlic", "Knoblauch"], "olio": ["oil", "Öl"], "mozzarella": ["mozzarella", "Mozzarella"],
+  "wurstel": ["frankfurters", "Würstchen"], "salame piccante": ["spicy salami", "scharfe Salami"], "tonno": ["tuna", "Thunfisch"], "cipolla": ["onion", "Zwiebeln"],
+  "prosciutto cotto": ["ham", "Kochschinken"], "prosciutto crudo": ["prosciutto crudo (cured ham)", "Rohschinken"], "funghi": ["mushrooms", "Pilze"],
+  "mozzarella di bufala": ["buffalo mozzarella", "Büffelmozzarella"], "olio evo": ["extra virgin olive oil", "natives Olivenöl extra"],
+  "carciofini": ["baby artichokes", "Artischockenherzen"], "carciofi": ["artichokes", "Artischocken"], "olive nere": ["black olives", "schwarze Oliven"],
+  "maionese": ["mayonnaise", "Mayonnaise"], "rosmarino": ["rosemary", "Rosmarin"], "mais": ["sweetcorn", "Mais"], "grana": ["grana cheese", "Grana-Käse"],
+  "zucchine": ["courgettes", "Zucchini"], "melanzane": ["aubergines", "Auberginen"], "peperoni": ["peppers", "Paprika"], "salsiccia": ["Italian sausage", "Salsiccia (italienische Wurst)"],
+  "friarielli": ["friarielli (broccoli rabe)", "Friarielli (Stängelkohl)"], "rucola": ["rocket", "Rucola"], "pomodorini pachino": ["Pachino cherry tomatoes", "Pachino-Kirschtomaten"],
+  "focaccia": ["focaccia", "Focaccia"], "mozzarella a fette": ["sliced mozzarella", "Mozzarella in Scheiben"], "pomodoro a fette": ["sliced tomato", "Tomatenscheiben"],
+  "salsa tartufata": ["truffle sauce", "Trüffelcreme"], "gorgonzola": ["gorgonzola", "Gorgonzola"], "scamorza": ["scamorza", "Scamorza"],
+  "vermouth rosso": ["red vermouth", "roter Wermut"], "scorza d'arancia": ["orange peel", "Orangenzeste"], "soda": ["soda", "Soda"], "arancia": ["orange", "Orange"],
+  "triple sec": ["triple sec", "Triple Sec"], "lime": ["lime", "Limette"], "bordo di sale": ["salt rim", "Salzrand"], "zucchero": ["sugar", "Zucker"],
+  "rum bianco": ["white rum", "weißer Rum"], "menta fresca": ["fresh mint", "frische Minze"], "zucchero di canna": ["cane sugar", "Rohrzucker"],
+  "coca cola": ["Coca-Cola", "Coca-Cola"], "limone": ["lemon", "Zitrone"], "vodka": ["vodka", "Wodka"], "lemon soda": ["lemon soda", "Lemon Soda"],
+  "ananas": ["pineapple", "Ananas"], "sciroppo di cocco": ["coconut syrup", "Kokossirup"], "succo d'arancia": ["orange juice", "Orangensaft"], "granatina": ["grenadine", "Grenadine"],
+  "sciroppo di sambuco": ["elderflower syrup", "Holunderblütensirup"], "sciroppo di fiori e bacche di sambuco": ["elderflower and elderberry syrup", "Holunderblüten- und Holunderbeerensirup"],
+  "menta": ["mint", "Minze"], "rosato": ["Rosé", "Rosé"], "alto adige": ["South Tyrol", "Südtirol"],
+};
+const LANGS = ["it", "en", "de"];
+let lang = "it";
+try { lang = localStorage.getItem("barrio-lang") || ""; } catch (e) {}
+if (!LANGS.includes(lang)) { const nl = (navigator.language || "it").slice(0, 2).toLowerCase(); lang = nl === "it" ? "it" : nl === "de" ? "de" : "en"; }
+const up1 = s => s.charAt(0).toUpperCase() + s.slice(1);
+function tr(s, desc) {
+  if (lang === "it" || s == null || s === "") return s;
+  const k = lang === "en" ? 0 : 1;
+  let out;
+  if (TR[s]) out = TR[s][k];
+  else if (desc && s.includes(", ")) out = s.split(", ").map((w, i) => { const t = ING[w.toLowerCase()]; const r = t ? t[k] : w; return i === 0 ? up1(r) : r; }).join(", ");
+  else { const t = desc ? ING[s.toLowerCase()] : null; out = t ? up1(t[k]) : s; }
+  return lang === "en" ? out.replace(/(\d),(\d)/g, "$1.$2") : out;
+}
 
 const pillsEl = document.getElementById("pills");
-pillsEl.innerHTML = `<button class="pill" type="button" data-home="1">Menu</button>` + MENU.map(s => `<button class="pill" type="button" data-id="${s.id}">${esc(s.title)}</button>`).join("");
+function renderNav() {
+pillsEl.innerHTML = `<button class="pill" type="button" data-home="1">${tr("Menu")}</button>` + MENU.map(s => `<button class="pill" type="button" data-id="${s.id}">${esc(tr(s.title))}</button>`).join("");
 document.getElementById("cats").innerHTML = MENU.map(s => `
   <button class="cat" type="button" data-id="${s.id}">
     <div class="cat-art" aria-hidden="true"><div class="badge"><svg viewBox="0 0 64 64">${ICONS[s.id] || ICONS.cocktail}</svg></div></div>
     <div class="cat-body">
-      <span class="cat-title">${esc(s.title)} ${CHEVRON}</span>
-      ${s.sub ? `<span class="cat-sub">${esc(s.sub)}</span>` : ""}
-      <span class="cat-count">${s.items.length} ${s.items.length === 1 ? "voce" : "voci"}</span>
+      <span class="cat-title">${esc(tr(s.title))} ${CHEVRON}</span>
+      ${s.sub ? `<span class="cat-sub">${esc(tr(s.sub))}</span>` : ""}
+      <span class="cat-count">${s.items.length} ${tr(s.items.length === 1 ? "voce" : "voci")}</span>
     </div>
   </button>`).join("");
+}
 
 function itemHTML(it) {
-  const meta = it.g ? `<div class="meta">${esc(it.g)}</div>` : "";
-  const desc = it.i ? `<p class="desc">${esc(it.i)}</p>` : "";
-  const sizes = it.sizes ? `<div class="sizes">${it.sizes.map(([l, p]) => `<div class="size"><span>${esc(l)}</span><span class="price">${price(p)}</span></div>`).join("")}</div>` : "";
-  const tags = (it.t || []).length ? `<div class="tags">${it.t.map(t => `<span class="tag">${TAG[t] || t}</span>`).join("")}</div>` : "";
+  const meta = it.g ? `<div class="meta">${esc(tr(it.g, true))}</div>` : "";
+  const desc = it.i ? `<p class="desc">${esc(tr(it.i, true))}</p>` : "";
+  const sizes = it.sizes ? `<div class="sizes">${it.sizes.map(([l, p]) => `<div class="size"><span>${esc(tr(l, true))}</span><span class="price">${price(p)}</span></div>`).join("")}</div>` : "";
+  const tags = (it.t || []).length ? `<div class="tags">${it.t.map(t => `<span class="tag">${tr(TAG[t] || t)}</span>`).join("")}</div>` : "";
   const compact = !meta && !desc && !sizes && !tags;
-  const body = `<div class="item-top"><h3>${esc(it.n)}</h3>${it.p != null ? `<span class="price">${price(it.p)}</span>` : ""}</div>
+  const body = `<div class="item-top"><h3>${esc(tr(it.n))}</h3>${it.p != null ? `<span class="price">${price(it.p)}</span>` : ""}</div>
     ${meta}${desc}${sizes}${tags}`;
   if (it.img) return `<article class="item has-img"><img class="thumb${it.logo ? " logo" : ""}" src="${it.img}"${it.logo ? "" : ` data-big="${it.img.replace(".jpg", "-big.jpg")}" data-cap="${esc(it.n)}" role="button" tabindex="0"`} alt="${it.logo ? "Logo" : "Bottiglia"} di ${esc(it.n)}" width="360" height="480" loading="lazy"><div class="item-body">${body}</div></article>`;
   return `<article class="item${compact ? " compact" : ""}">${body}</article>`;
 }
 
 const sectionsEl = document.getElementById("sections");
+function renderSections() {
 sectionsEl.innerHTML = MENU.map(sec => `
   <section class="sec" id="sec-${sec.id}" data-sec="${sec.id}">
-    <div class="hero hero-cat sec-hero"><div class="hero-text"><h2>${esc(sec.title)}</h2>${sec.sub ? `<p>${esc(sec.sub)}</p>` : ""}</div></div>
+    <div class="hero hero-cat sec-hero"><div class="hero-text"><h2>${esc(tr(sec.title))}</h2>${sec.sub ? `<p>${esc(tr(sec.sub))}</p>` : ""}</div></div>
     <div class="items">${sec.items.map(itemHTML).join("")}</div>
-    ${sec.foot ? `<p class="foot">* ${esc(sec.foot)}</p>` : ""}
+    ${sec.foot ? `<p class="foot">* ${esc(tr(sec.foot))}</p>` : ""}
   </section>`).join("");
+}
 const pillsBox = document.querySelector(".pills");
 const stickBottom = () => pillsBox.getBoundingClientRect().bottom;
 let activeId = null;
@@ -458,6 +592,29 @@ function closeLb() { lb.hidden = true; lbImg.removeAttribute("src"); document.bo
 document.addEventListener("click", e => { const t = e.target.closest(".thumb[data-big]"); if (t) { e.stopPropagation(); openLb(t); } }, true);
 document.addEventListener("keydown", e => { const t = e.target.closest && e.target.closest(".thumb[data-big]"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openLb(t); } if (e.key === "Escape" && !lb.hidden) closeLb(); });
 lb.addEventListener("click", e => { if (e.target !== lbImg) closeLb(); });
+// Cambio lingua
+const langBtn = document.getElementById("lang-btn"), langMenu = document.getElementById("lang-menu");
+const STATIC = [...document.querySelectorAll("[data-i18n]")];
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.getElementById("lang-cur").textContent = lang.toUpperCase();
+  langMenu.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.lang === lang)));
+  STATIC.forEach(el => { el.textContent = tr(el.dataset.i18n); });
+  renderNav(); renderSections();
+}
+function toggleLangMenu(open) { langMenu.hidden = !open; langBtn.setAttribute("aria-expanded", String(open)); }
+langBtn.addEventListener("click", e => { e.stopPropagation(); toggleLangMenu(langMenu.hidden); });
+langMenu.addEventListener("click", e => {
+  const b = e.target.closest("[data-lang]"); if (!b) return;
+  e.stopPropagation(); toggleLangMenu(false);
+  if (b.dataset.lang === lang) return;
+  lang = b.dataset.lang; try { localStorage.setItem("barrio-lang", lang); } catch (er) {}
+  applyLang(); activeId = null;
+  if (document.body.classList.contains("in-cat")) show(); else setActive(null);
+});
+document.addEventListener("click", e => { if (!langMenu.hidden && !e.target.closest("#lang-menu")) toggleLangMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !langMenu.hidden) toggleLangMenu(false); });
+applyLang();
 show();
 // Easter egg: "Barrio Run" — il punto dopo "Prezzi in euro" apre un platform segreto
 (function () {
