@@ -470,9 +470,10 @@ const ING = {
   "menta": ["mint", "Minze"], "rosato": ["Rosé", "Rosé"], "alto adige": ["South Tyrol", "Südtirol"],
 };
 const LANGS = ["it", "en", "de"];
+// Ogni volta che si apre il menù parte dalla lingua del telefono (nessuna scelta salvata)
 let lang = "it";
-try { lang = localStorage.getItem("barrio-lang") || ""; } catch (e) {}
-if (!LANGS.includes(lang)) { const nl = (navigator.language || "it").slice(0, 2).toLowerCase(); lang = nl === "it" ? "it" : nl === "de" ? "de" : "en"; }
+try { localStorage.removeItem("barrio-lang"); } catch (e) {}
+{ const nl = (navigator.language || "it").slice(0, 2).toLowerCase(); lang = nl === "it" ? "it" : nl === "de" ? "de" : "en"; }
 const up1 = s => s.charAt(0).toUpperCase() + s.slice(1);
 function tr(s, desc) {
   if (lang === "it" || s == null || s === "") return s;
@@ -608,7 +609,7 @@ langMenu.addEventListener("click", e => {
   const b = e.target.closest("[data-lang]"); if (!b) return;
   e.stopPropagation(); toggleLangMenu(false);
   if (b.dataset.lang === lang) return;
-  lang = b.dataset.lang; try { localStorage.setItem("barrio-lang", lang); } catch (er) {}
+  lang = b.dataset.lang;
   applyLang(); activeId = null;
   if (document.body.classList.contains("in-cat")) show(); else setActive(null);
 });
